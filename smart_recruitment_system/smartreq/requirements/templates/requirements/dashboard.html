@@ -1,0 +1,36 @@
+{% extends 'requirements/base.html' %}
+
+{% block content %}
+<h2>Your Requirements</h2>
+<table border="1">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Date</th>
+</tr>
+
+{% for r in reqs %}
+<tr>
+    <td>{{ r.title }}</td>
+    <td>{{ r.status }}</td>
+    <td>{{ r.created_at }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+</head>
+<body>
+
+<h1>Dashboard</h1>
+
+<p>Welcome, {{ request.user.username }} 🎉</p>
+
+<a href="/logout/">Logout</a>
+
+</body>
+</html>

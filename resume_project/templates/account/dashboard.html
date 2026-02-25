@@ -1,0 +1,20 @@
+<h1>Dashboard</h1>
+
+<p>Welcome {{ request.user.username }}</p>
+
+<a href="/submit/">Submit Requirement</a> |
+<a href="/logout/">Logout</a>
+
+<h3>Your Requirements</h3>
+
+<ul>
+{% for req in requirements %}
+    <li>
+        <strong>{{ req.title }}</strong><br>
+        {{ req.description }}<br>
+        <small>{{ req.created_at }}</small>
+    </li>
+{% empty %}
+    <li>No requirements submitted.</li>
+{% endfor %}
+</ul>
